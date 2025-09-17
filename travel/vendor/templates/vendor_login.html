@@ -1,0 +1,95 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link rel="preconnect" href="https://fonts.googleapiscom">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static '/vendor_media/css/vendor_login.css' %}">
+</head>
+<body>
+
+<!-- Navbar begin -->
+<div class="wrapper">
+    <nav class="nav">
+        <div class="nav-logo">
+            <p>TrailTrekker.</p>
+        </div>
+        <div class="nav-menu" id="navMenu">
+            <ul>
+                <li><a href="#" class="link active">Home</a></li>
+                <li><a href="#" class="link">Services</a></li>
+                <li><a href="#" class="link">About</a></li>
+                <li><a href="#" class="link">Contact</a></li>
+            </ul>
+        </div>
+        <div class="nav-button">
+            <button class="btn white-btn" id="loginBtn" onclick="login()">Sign In</button>
+            <button class="btn" id="registerBtn" onclick="register()">Sign Up</button>
+        </div>
+        <div class="nav-menu-btn">
+             <i class="fa-solid fa-bars" onclick="myMenuFunction()"></i>
+        </div>
+    </nav>
+</div>
+<!-- Navbar end -->
+
+<!-- Form Box begin -->
+<div class="form-box">
+    <!--------------- login form ------------------->
+    <div class="login-container" id="login">
+        <div class="top">
+            <span>Don't Have an account?
+                <a href="{% url 'vendor_register' %}" onclick="register()">Sign Up</a>
+            </span>
+            <header>Login</header>
+        </div>
+
+        <!-- Added form -->
+        <form method="POST" action="{% url 'vendor_login' %}">
+            {% csrf_token %}
+            <div class="input-box">
+                <input type="text" class="input-field" placeholder="Username" name="username" required>
+                <i class="fa-solid fa-user"></i>
+            </div>
+            <div class="input-box">
+                <input type="password" class="input-field" placeholder="Password" name="password" required>
+                <i class="fa-solid fa-lock"></i>
+            </div>
+            <div class="input-box">
+                <input type="submit" class="submit" value="Sign In">
+            </div>
+            <div class="two-col">
+                <div class="one">
+                    <input type="checkbox" id="login-check">
+                    <label for="login-check">Remember me</label>
+                </div>
+                <div class="two">
+                    <label><a href="#">Forgot Password?</a></label>
+                </div>
+            </div>
+        </form>
+        <!-- End form -->
+    </div> 
+</div>
+<!-- Form Box end -->
+
+<script>
+    function myMenuFunction(){
+        var i = document.getElementById("navMenu")
+        if(i.className == 'nav-menu'){
+            i.className += ' responsive';
+        }else{
+            i.className = 'nav-menu';
+        }
+    }
+</script>
+</body>
+</html>

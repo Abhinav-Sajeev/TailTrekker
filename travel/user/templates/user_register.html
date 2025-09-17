@@ -1,0 +1,126 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UserReg</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Google Fonts (fixed typo) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'user_media/css/user_register.css' %}">
+</head>
+<body>
+
+    <!-------------- Navbar begin ------------------->
+    <div class="wrapper">
+        <nav class="nav">
+            <div class="nav-logo">
+                <p>TrailTrekker.</p>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <ul>
+                    <li><a href="#" class="link active">Home</a></li>
+                    <li><a href="#" class="link">Services</a></li>
+                    <li><a href="#" class="link">About</a></li>
+                    <li><a href="#" class="link">Contact</a></li>
+                </ul>
+            </div>
+            <div class="nav-button">
+                <button class="btn white-btn" id="loginBtn">Sign In</button>
+                <button class="btn" id="registerBtn">Sign Up</button>
+            </div>
+            <div class="nav-menu-btn">
+                <i class="fa-solid fa-bars" onclick="myMenuFunction()"></i>
+            </div>
+        </nav>
+    </div>
+    <!-------------- Navbar end ------------------->
+
+    <!-- Form Box begin -->
+    <div class="form-box">
+        <!--------------- Register Form ------------------->
+        <div class="register-container" id="register">
+            <div class="top">
+                <span>Have an account? <a href="{% url 'uslogin' %}" onclick="login()">Login</a></span>
+                <header>Sign Up</header>
+            </div>
+
+            <!-- Form start -->
+            <form method="POST" action="">
+                {% csrf_token %}
+                <div class="two-form">
+                    <div class="input-box">
+                        <input type="text" class="input-field" placeholder="Firstname" name="first_name" required>
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div class="input-box">
+                        <input type="text" class="input-field" placeholder="Lastname" name="last_name" required>
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                </div>
+                <div class="input-box">
+                    <input type="text" class="input-field" placeholder="Username" name="username" required>
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="input-box">
+                    <input type="email" class="input-field" placeholder="Email" name="email" required>
+                    <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div class="input-box">
+                    <input type="password" class="input-field" placeholder="Password" name="password1" required>
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <div class="input-box">
+                    <input type="password" class="input-field" placeholder="Confirm Password" name="password2" required>
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <div class="input-box">
+                    <input type="submit" class="submit" value="Register">
+                </div>
+                <div class="two-col">
+                    <div class="one">
+                        <input type="checkbox" id="register-check">
+                        <label for="register-check">Remember me</label>
+                    </div>
+                    <div class="two">
+                        <label><a href="#">Terms & Conditions</a></label>
+                    </div>
+                </div>
+            </form>
+            <!-- Form end -->
+
+            <!-- Messages -->
+            {% if messages %}
+            <div class="messages-container">
+                {% for message in messages %}
+                        <div class="message {{ message.tags }}">
+                            <span>{{ message }}</span>
+                            <button class="close-btn" onclick="this.parentElement.style.display='none';">&times;</button>
+                        </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    <!-- Form Box end -->
+
+    <script>
+        function myMenuFunction(){
+            var i = document.getElementById("navMenu")
+            if(i.className === 'nav-menu'){
+                i.className += ' responsive';
+            } else {
+                i.className = 'nav-menu';
+            }
+        }
+    </script>
+</body>
+</html>
